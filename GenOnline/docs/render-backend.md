@@ -45,8 +45,9 @@ by `fullscreen_mode`.
 - The layer does not use D3DX.
 - The Brightness ramp never reaches the hardware. Windows drops a hardware gamma ramp for a windowed swap chain and for
   exclusive fullscreen that runs through the compositor, so the layer draws the ramp over the back buffer with a pixel
-  shader before each present, in every display mode. Only the game picture changes, never the desktop. It needs pixel
-  shader 2.0.
+  shader before each present, in every display mode including Windowed. Only the game picture changes, never the
+  desktop. The layer reports fullscreen gamma support to the engine so the engine never sets the gamma ramp of the
+  desktop instead. It needs pixel shader 2.0. The `d3d8` backend keeps the retail behaviour.
 - `SetLOD` on a managed texture creates its device copy again without the skipped top levels, so a lower texture quality
   saves video memory as the Direct3D 8 managed pool did. The system memory copy keeps every level.
 - A lock that fails hands out scratch memory with the error, because the engine writes through the lock pointer without

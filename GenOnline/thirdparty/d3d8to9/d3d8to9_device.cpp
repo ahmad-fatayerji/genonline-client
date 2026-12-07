@@ -255,9 +255,6 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::Reset(D3DPRESENT_PARAMETERS8 *pPresen
 
 	// A plain D3D9 Reset fails while default pool resources are alive, and the back buffer size may change.
 	ReleaseGammaPass();
-	// The engine sends no gamma to a real window, so a ramp kept from borderless would stick there.
-	if (pPresentationParameters->Windowed)
-		GammaRampIsIdentity = true;
 
 	const HRESULT deviceState = ProxyInterface->TestCooperativeLevel();
 
