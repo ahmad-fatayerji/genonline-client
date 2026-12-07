@@ -34,7 +34,6 @@ by `fullscreen_mode`.
 - The swap chain uses the flip model (`D3DSWAPEFFECT_FLIPEX`) with two back buffers and one queued frame.
 - A game resolution below the monitor resolution is stretched to the monitor, and mouse input maps back to game pixels.
 - The flip model has no multisampling, so anti aliasing reads back as off in borderless fullscreen.
-
 ## Translation layer notes
 
 - Direct3D 9Ex has no managed pool. Managed textures get a device texture and a system memory copy that every lock reads
@@ -44,6 +43,10 @@ by `fullscreen_mode`.
   falls back to its fixed function path.
 - `vs_1_1` vertex shaders get `dcl` instructions from their Direct3D 8 declaration, using the documented register mapping.
 - The layer does not use D3DX.
+- The Brightness ramp never reaches the hardware. Windows drops a hardware gamma ramp for a windowed swap chain and for
+  exclusive fullscreen that runs through the compositor, so the layer draws the ramp over the back buffer with a pixel
+  shader before each present, in every display mode. Only the game picture changes, never the desktop. It needs pixel
+  shader 2.0.
 - `SetLOD` on a managed texture creates its device copy again without the skipped top levels, so a lower texture quality
   saves video memory as the Direct3D 8 managed pool did. The system memory copy keeps every level.
 - A lock that fails hands out scratch memory with the error, because the engine writes through the lock pointer without
