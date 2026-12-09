@@ -34,6 +34,7 @@ by `fullscreen_mode`.
 - The swap chain uses the flip model (`D3DSWAPEFFECT_FLIPEX`) with two back buffers and one queued frame.
 - A game resolution below the monitor resolution is stretched to the monitor, and mouse input maps back to game pixels.
 - The flip model has no multisampling, so anti aliasing reads back as off in borderless fullscreen.
+
 ## Translation layer notes
 
 - Direct3D 9Ex has no managed pool. Managed textures get a device texture and a system memory copy that every lock reads

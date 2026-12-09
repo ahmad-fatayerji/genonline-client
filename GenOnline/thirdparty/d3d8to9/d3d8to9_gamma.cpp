@@ -118,7 +118,7 @@ bool Direct3DDevice8::PrepareGammaPass(const D3DSURFACE_DESC &BackBufferDesc)
 		if (FAILED(ProxyInterface->GetDeviceCaps(&Caps)) || Caps.PixelShaderVersion < D3DPS_VERSION(2, 0))
 		{
 			GammaPassUnsupported = true;
-			GenOnlineD3D8To9Log("[RENDER] d3d9ex: brightness needs pixel shader 2.0 in a window, the device has %lu.%lu",
+			GenOnlineD3D8To9Log("[RENDER] d3d9ex: brightness needs pixel shader 2.0, the device has %lu.%lu",
 				static_cast<unsigned long>(D3DSHADER_VERSION_MAJOR(Caps.PixelShaderVersion)), static_cast<unsigned long>(D3DSHADER_VERSION_MINOR(Caps.PixelShaderVersion)));
 			return false;
 		}
